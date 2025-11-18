@@ -1,0 +1,46 @@
+{% extends 'core/base.html' %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4 class="mb-0">{{ accion }} Tarea</h4>
+            </div>
+            <div class="card-body p-4">
+                <form method="post">
+                    {% csrf_token %}
+                    
+                    <div class="mb-3">
+                        <label class="form-label fw-bold">Título de la Tarea</label>
+                        {{ form.titulo }}
+                    </div>
+
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Proyecto</label>
+                            {{ form.proyecto }}
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label fw-bold">Asignar a</label>
+                            {{ form.asignado_a }}
+                        </div>
+                    </div>
+
+                    <div class="mb-4 form-check">
+                        {{ form.estado }}
+                        <label class="form-check-label" for="{{ form.estado.id_for_label }}">
+                            Marcar como completada
+                        </label>
+                    </div>
+
+                    <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                        <a href="{% url 'lista_tareas' %}" class="btn btn-light me-md-2">Cancelar</a>
+                        <button type="submit" class="btn btn-success px-4">Guardar Cambios</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
